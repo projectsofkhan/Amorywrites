@@ -45,22 +45,37 @@ header button{background:none;border:0;color:inherit;padding:8px}header #codeBtn
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.card,details{background:var(--card);border-radius:12px;padding:12px;margin:8px 0}summary{font-weight:600;cursor:pointer}details p{line-height:1.6}.poem{white-space:pre-wrap;font:19px/1.7 Fraunces,serif}
 #spot{position:fixed;z-index:4;border-radius:12px;box-shadow:0 0 0 3px var(--them),0 0 0 100vmax #0009}#shield{position:fixed;inset:0;z-index:4}
 #tip{position:fixed;z-index:5;width:min(300px,calc(100vw - 24px));background:var(--card);border-radius:14px;padding:14px}#arrow{position:absolute;width:14px;height:14px;background:var(--card);transform:rotate(45deg)}
-</style></head><body>
-<header><div><b id="brand">AmoryWrites</b><span id="status">Two poets, one poem.</span></div><button id="codeBtn" title="Copy code" hidden></button><span id="tools" hidden><button id="home" aria-label="Main menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button id="call" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span class="sr"></span></button><button id="save" aria-label="Download poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button></span><button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header>
+*{-webkit-tap-highlight-color:transparent}button,.pick{transition:transform .08s,filter .08s,background-color .1s}button:active,.pick:active{transform:scale(.92);filter:brightness(1.15)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}#join,#s1,#s2,#app section,#sheet,#page>*,#wait,.msg,.pop{animation:in .16s ease-out}
+#joinBox{position:fixed;inset:0;z-index:4;background:#0008;display:grid;place-items:center}.pop{background:var(--card);border-radius:20px;padding:20px;width:min(300px,90vw)}
+#boxes{display:flex;gap:8px;position:relative;margin-top:12px}#boxes span{flex:1;height:58px;border:2px solid var(--line);border-radius:12px;font:600 28px/54px Figtree,sans-serif}#boxes input{position:absolute;inset:0;opacity:0;margin:0}
+#info{align-self:flex-end;margin:6px 6px 0;border:0;padding:6px}#note{margin:0 12px;font-size:14px;opacity:.8}#spot,#tip{transition:all .16s}
+.card b,.card span,.card small{display:block;text-align:left}.card span{opacity:.7;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}#menu{position:fixed;top:56px;right:8px;z-index:9;display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;animation:in .2s}#menu button{border:0;text-align:left}.fx{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:20}#net{display:flex;align-items:center;gap:8px;margin:8px;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:14px;font-size:14px}#net span{flex:1}#net button{border:0;padding:8px}#net #info{margin:0;align-self:auto}#dot{width:10px;height:10px;border-radius:50%;background:#e0a100}#dot.on{background:#1e8e4a}#dot.off{background:#c0392b}
+#vid{position:fixed;right:10px;bottom:80px;width:160px;z-index:7;background:#000;border-radius:16px;overflow:hidden;touch-action:none;animation:in .15s}#vid video{display:block;width:100%}#rvid{min-height:120px}#vid #lvid{position:absolute;top:6px;right:6px;width:30%;border-radius:8px}
+#vid .row{justify-content:center;margin:4px}#vid button{font-size:12px;padding:5px}#vid:not(.big) #flip,#vid:not(.big) #cam{display:none}#vid.big{inset:70px 8px 8px!important;width:auto;display:flex;flex-direction:column}#vid.big #rvid{flex:1;min-height:0;object-fit:contain}.msg video{max-width:100%}
+#setRow{display:flex;gap:8px;margin-top:10px}#setRow button{margin:0}#setRow #settings{width:88%}#setRow #helpBtn{width:12%;min-width:44px;padding:0;display:grid;place-items:center}
+.hero{background:var(--me);color:var(--card);border-radius:18px;padding:2px 18px}.hero h2{font-family:Fraunces,serif}
+.seg{background:var(--card);border-radius:14px;padding:4px;flex-wrap:nowrap;position:sticky;top:0}.seg button{flex:1;border:0;padding:8px 4px;font-size:14px}.seg button.on,#page button.on{background:var(--me);color:var(--card)}
+#page details{padding:0;border:1px solid var(--line)}#page summary{padding:15px;list-style:none;display:flex;justify-content:space-between;gap:8px}#page summary::after{content:"+";color:var(--them);font-size:20px;line-height:1}#page details[open] summary::after{content:"−"}#page details p{margin:0;padding:0 15px 15px}
+.wide{width:100%;padding:16px;font-size:18px;margin:8px 0}.two{display:flex;gap:8px}.two button{flex:1;padding:14px}</style></head><body>
+<header><button id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="brand">AmoryWrites</b><span id="status">Two poets, one poem.</span></div><button id="codeBtn" title="Copy code" hidden></button><span id="tools" hidden><button id="vcall" aria-label="Video call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4z"/></svg></button><button id="call" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span class="sr"></span></button><button id="dots" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button></span></header>
+<div id="menu" hidden><button id="full">Fullscreen</button><button id="save">Download poem</button><button id="snd">Sound: on</button><button id="quit">Leave room</button></div>
 <div class="top" id="callbar" role="alert" hidden><b id="caller"></b><button class="yes" id="answer">Answer</button><button id="mute" hidden>Mute</button><button class="no" id="end">End</button></div>
 <div class="top" id="joinbar" role="alert" hidden><b id="joiner"></b><button class="yes" id="allow">Let in</button><button class="no" id="deny">Decline</button></div>
 <div class="top" id="leavebar" role="alert" hidden><b>Leave this room?</b><button class="no" id="leave">Leave</button><button class="yes" id="stay">Stay</button></div>
 <div id="wait"><i></i><p id="waitText">Loading…</p><button id="stopWait" hidden>Cancel</button></div>
-<template id="helpT"><h2>Guide and Help</h2><div class="row"><button data-t="guide">User Guide</button><button data-t="help">Help</button><button data-t="about">About</button></div><section data-p="guide" style="background:none"><details><summary>Start a room</summary><p>Enter your pen name once. Tap <b>Create New Room</b>, give the room a name and tap <b>Create</b>. You can name the poem later. Share the 4-digit code with your friend. Tap the code to copy it.</p></details><details><summary>Join your friend</summary><p>Tap <b>Join your friend</b> and type the code. The room owner sees your name and chooses <b>Let in</b> or <b>Decline</b>.</p></details><details><summary>Write together</summary><p>Both of you can edit the whole poem at the same time. The name at the top of the page is the poem’s name.</p></details><details><summary>Chat, photos and voice notes</summary><p>Type a message and tap the arrow. Use the picture icon for a photo and the microphone for a voice note (up to 60 seconds). The bin deletes a recording before sending. A dot on Chat means a new message.</p></details><details><summary>Calls</summary><p>Tap the phone icon. Your friend answers from the bar at the top. You can mute or end the call. Earphones give clearer sound.</p></details><details><summary>My Poems</summary><p>Read, continue or delete poems saved on this device. <b>Continue</b> opens the poem in a new room with a new code.</p></details><details><summary>Buttons at the top</summary><p>House: main menu. Arrow down: download the poem as a text file. Corners: fullscreen.</p></details></section><section data-p="help" style="background:none" hidden><details><summary>No room found</summary><p>Check the 4 digits. The room owner must keep the app open.</p></details><details><summary>It will not connect</summary><p>Check the internet, reload, and try a new room. Some mobile or office networks block direct connections.</p></details><details><summary>Call or microphone does not work</summary><p>Allow the microphone in your browser settings.</p></details><details><summary>My poem disappeared</summary><p>Poems live in this browser only. Clearing browser data or using private mode removes them. Download the ones you love.</p></details><details><summary>The room closed</summary><p>If someone leaves or closes the app, create or join a room again.</p></details></section><section data-p="about" style="background:none" hidden><details><summary>What is AmoryWrites?</summary><p>A small place for two poets to write one poem together, live.</p></details><details><summary>What is saved?</summary><p>Only poems and their names, on your own device. Chats, photos, voice notes and calls are not saved by the app. Your friend can still keep copies of what you send.</p></details><details><summary>Privacy</summary><p>Poem, chat and calls travel between your two devices. A public PeerJS server helps you find each other. Your friend’s device may be able to see your IP address, so share codes only with people you trust.</p></details></section></template>
+<template id="helpT"><div class="hero"><h2>Guide and Help</h2><p>Everything about writing together. Tap a question to open it.</p></div><div class="row seg"><button data-t="guide" class="on">User Guide</button><button data-t="help">Help</button><button data-t="about">About</button><button data-t="trust">Trust and Rights</button></div><section data-p="guide" style="background:none"><details><summary>Start a room</summary><p>Enter your pen name once. Tap <b>Create New Room</b>. You can name the poem at any time. Share the 4-digit code with your friend. Tap the code to copy it.</p></details><details><summary>Join your friend</summary><p>Tap <b>Join your friend</b> and type the code. The room owner sees your name and chooses <b>Let in</b> or <b>Decline</b>.</p></details><details><summary>Write together</summary><p>Both of you can edit the whole poem at the same time. The name at the top of the page is the poem’s name.</p></details><details><summary>Chat, photos and voice notes</summary><p>Type a message and tap the arrow. Use the picture icon for a photo and the microphone for a voice note (up to 60 seconds). The bin deletes a recording before sending. A dot on Chat means a new message.</p></details><details><summary>Calls</summary><p>Tap the phone for voice or the camera for video. Your friend answers from the top bar. Drag the small video, tap it to enlarge, then flip or turn off your camera. Earphones give clearer sound.</p></details><details><summary>My Poems</summary><p>Read, continue or delete poems saved on this device. <b>Continue</b> opens the poem in a new room with a new code.</p></details><details><summary>Buttons at the top</summary><p>Back arrow: leave the room. Three dots: fullscreen, download, sound and leave room.</p></details></section><section data-p="help" style="background:none" hidden><details><summary>No room found</summary><p>Check the 4 digits. The room owner must keep the app open.</p></details><details><summary>It will not connect</summary><p>Check the internet, reload, and try a new room. Some mobile or office networks block direct connections.</p></details><details><summary>Call or microphone does not work</summary><p>Allow the microphone in your browser settings.</p></details><details><summary>My poem disappeared</summary><p>Poems live in this browser only. Clearing browser data or using private mode removes them. Download the ones you love.</p></details><details><summary>The room closed</summary><p>If someone leaves or closes the app, create or join a room again.</p></details></section><section data-p="about" style="background:none" hidden><details><summary>What is AmoryWrites?</summary><p>A small place for two poets to write one poem together, live.</p></details><details><summary>What is saved?</summary><p>Only poems and their names, on your own device. Chats, photos, voice notes and calls are not saved by the app. Your friend can still keep copies of what you send.</p></details><details><summary>Privacy</summary><p>Poem, chat and calls travel between your two devices. An online connection service helps your two devices find each other. Your friend’s device may be able to see your IP address, so share codes only with people you trust.</p></details></section><section data-p="trust" style="background:none" hidden><details><summary>How it works</summary><p>One poet creates a room and gets a 4-digit code. The other enters it and waits to be let in. An online connection service introduces the two devices, then your poem, chat and calls pass between you.</p></details><details><summary>Who is in charge</summary><p>The room owner decides who joins. Either poet can edit or erase any part of the shared poem, and either can leave at any time.</p></details><details><summary>Who owns the poem</summary><p>AmoryWrites claims no ownership of your words. Agree with your co-poet how to credit and publish a poem you wrote together.</p></details><details><summary>What is kept</summary><p>Poems stay in each poet’s browser. Chats and calls are not saved by the app.</p></details><details><summary>Certification</summary><p>AmoryWrites holds no official certification, and no authority has reviewed or approved it. Saved poems are not proof of authorship.</p></details></section></template>
 <div id="sheet" hidden><div><button id="shut">Back</button><div id="page"></div></div></div>
-<div id="shield" hidden></div><div id="spot" hidden></div><div id="tip" hidden><i id="arrow"></i><p id="tipText"></p><div class="row"><button id="skip">Skip</button><button class="main" id="nextTip">Next</button></div></div>
+<div id="shield" hidden></div><div id="spot" hidden></div><div id="tip" hidden><i id="arrow"></i><p id="tipText"></p><div class="row"><button id="skip">Skip</button><button id="prevTip">Back</button><button class="main" id="nextTip">Next</button></div></div>
 <div id="join"><h1>AmoryWrites</h1><div id="s1"><p>What is your pen name?</p><input id="name" placeholder="Pen name" maxlength="30"><button class="main" id="next">Continue</button></div>
-<div id="s2" hidden><p id="hi"></p><button class="main" id="go">Create New Room</button><div id="roomBox" hidden><input id="rname" placeholder="Room name" maxlength="30"><button class="main" id="make">Create</button></div><button id="showJoin">Join your friend</button><div id="joinBox" hidden><input id="num" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4-digit code"><button class="main" id="joinBtn">Join</button></div><button id="mine">My Poems</button><button id="rename">Change pen name</button><button id="helpBtn">Guide / Help</button></div></div>
+<div id="s2" hidden><p id="hi"></p><button class="main" id="go">Create New Room</button><button id="showJoin">Join your friend</button><div id="joinBox" hidden><div class="pop"><b>Enter room code</b><label id="boxes"><span></span><span></span><span></span><span></span><input id="num" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code"></label><button class="main" id="joinBtn">Join</button><button id="joinX">Cancel</button></div></div><button id="mine">My Poems</button><div id="setRow"><button id="settings">Settings</button><button id="helpBtn" aria-label="Guide and help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 .5c-.5 1.500-2.500 1.500-2.500 3.500M12 17v.01"/></svg></button></div></div></div>
 <nav id="tabs" hidden><button id="tp">Poem</button><button id="tc">Chat</button></nav>
 <main id="app" hidden>
 <section id="poemPane"><div class="scroll" style="display:flex;flex-direction:column"><input id="title" placeholder="Poem name" aria-label="Poem name"><textarea id="body" placeholder="Write together here…" aria-label="Poem"></textarea></div><div class="bar"><small id="typing">&nbsp;</small></div></section>
-<section id="chatPane"><div class="scroll" id="log"></div><div class="compose" id="composer"><textarea id="text" rows="1" placeholder="Message"></textarea><label class="pick" title="Share image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg><input type="file" id="photo" accept="image/*" hidden></label><button id="rec" aria-label="Record voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="main" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></div><div class="compose" id="recbar" hidden><button id="cancel" aria-label="Delete recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button><b id="time">Recording 0:00</b><button class="main" id="stop" aria-label="Send voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></div></section>
+<section id="chatPane"><div id="net"><i id="dot"></i><span id="netText">Connecting…</span><button id="refresh" aria-label="Refresh connection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></svg></button><button id="info" aria-label="About chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7v.5"/></svg></button></div><p id="note" hidden>Chats are not saved. Photos and voice notes are not saved either, and no earlier chats will show when you return.</p><div class="scroll" id="log"></div><div class="compose" id="composer"><textarea id="text" rows="1" placeholder="Message"></textarea><label class="pick" title="Share photo, video or audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg><input type="file" id="photo" accept="image/*,video/*,audio/*" hidden></label><button id="rec" aria-label="Record voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="main" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></div><div class="compose" id="recbar" hidden><button id="cancel" aria-label="Delete recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button><b id="time">Recording 0:00</b><button class="main" id="stop" aria-label="Send voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></div></section>
 </main>
+<div id="vid" hidden><video id="rvid" autoplay playsinline muted></video><video id="lvid" autoplay playsinline muted></video><div class="row"><button id="flip">Flip</button><button id="cam">Camera off</button><button id="size">Enlarge</button></div></div>
 <audio id="remote" autoplay></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script type="module">
@@ -69,7 +84,7 @@ import * as Y from 'https://cdn.jsdelivr.net/npm/yjs@13.6.18/+esm';
 const ICE=[{urls:'stun:stun.l.google.com:19302'}];
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let room='',code='',key='',peer,conn,me='',friend='Friend',mic,call,recorder,mine='h',linked=false,declined=false,ring,pending,timer;
+let room='',code='',key='',peer,conn,me='',friend='Friend',mic,call,recorder,mine='h',linked=false,declined=false,left=false,again,friendId,token=Math.random().toString(36).slice(2),ring,pending,timer;
 const doc=new Y.Doc(),text=doc.getText('poem'),meta=doc.getMap('meta');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n%31]).join('');
 const status=t=>$('status').textContent=t;
@@ -77,7 +92,6 @@ const tx=d=>{if(linked&&conn.open){conn.send(d);return true}status('Not connecte
 $('name').value=store.get('duetName')||'';
 const body=$('body');
 function draw(){
- $('brand').textContent=meta.get('room')||'AmoryWrites';
  $('title').value=meta.get('title')||'';
  const v=text.toString();if(body.value!==v)body.value=v;
 }
@@ -102,14 +116,22 @@ function player(src,sec){
  b.onclick=()=>a.paused?a.play():a.pause();a.onplay=()=>b.innerHTML=pause;a.onpause=()=>b.innerHTML=play;a.ontimeupdate=()=>p.value=a.currentTime;a.onended=()=>p.value=0;
  w.append(b,p,t);return w;
 }
+let actx;
+function ping(f){
+ if(store.get('amorywrites:mute')||call||ring||mic||recorder?.state==='recording')return;
+ try{actx??=new AudioContext();actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)}catch{}
+}
 const narrow=()=>matchMedia('(max-width:700px)').matches;
 function say(kind,v,own,sec){
  const d=document.createElement('div'),n=document.createElement('small');d.className='msg'+(own?' mine':'');
  n.textContent=(own?me:friend)+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});d.append(n);
  if(kind==='text')d.append(v);
  else if(kind==='img'&&v.startsWith('data:image/')){const m=new Image();m.src=v;m.alt='Shared photo';d.append(m)}
- else if(kind==='audio'&&v.startsWith('data:audio/'))d.append(player(v,Number(sec)||0));
- $('log').append(d);$('log').scrollTop=1e9;
+ else if(kind==='audio'&&v.startsWith('data:audio/')){
+  if(Number(sec))d.append(player(v,Number(sec)));else{const m=new Audio(v);m.controls=true;d.append(m)}
+  const x=el('button','Share');x.onclick=async()=>{const b=await(await fetch(v)).blob(),f=new File([b],'voice.'+(b.type.includes('mp4')?'m4a':b.type.includes('mpeg')?'mp3':'webm'),{type:b.type});try{if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const l=el('a','');l.href=v;l.download=f.name;l.click()};d.append(x)}
+ else if(kind==='video'&&v.startsWith('data:video/')){const m=el('video','');m.src=v;m.controls=true;m.playsInline=true;d.append(m)}
+ $('log').append(d);if(!own)ping(740);else if(kind==='audio')ping(520);$('log').scrollTop=1e9;
  if(!own&&narrow()&&!$('app').classList.contains('chat'))$('tc').classList.add('dot');
 }
 const share=(kind,v,sec)=>{if(tx({t:'chat',kind,v,sec})){say(kind,v,true,sec);return true}};
@@ -117,7 +139,8 @@ const grow=()=>{const t=$('text');t.style.height='44px';t.style.height=Math.min(
 $('send').onclick=()=>{const v=$('text').value.trim();if(v&&share('text',v)){$('text').value='';grow()}$('text').focus()};
 $('text').oninput=grow;
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}};
-$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);share('img',c.toDataURL('image/jpeg',.75));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f);e.target.value=''};
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){const k=f.type.split('/')[0];if((k==='video'||k==='audio')&&f.size<=8e6){status('Sending…');const r=new FileReader();r.onload=()=>{if(share(k,r.result))status('Sent')};r.readAsDataURL(f)}else status('Choose a video or audio file under 8 MB');e.target.value='';return}const i=new Image();i.onload=()=>{const s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);share('img',c.toDataURL('image/jpeg',.75));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f);e.target.value=''};
 let keepRec=false,tick;
 const recUI=on=>{$('composer').hidden=on;$('recbar').hidden=!on};
 $('rec').onclick=async()=>{
@@ -133,7 +156,7 @@ $('rec').onclick=async()=>{
 const stopRec=send=>{keepRec=send;if(recorder&&recorder.state==='recording')recorder.stop()};
 $('stop').onclick=()=>stopRec(true);$('cancel').onclick=()=>stopRec(false);
 const busy=t=>{$('wait').hidden=!t;$('wait').querySelector('i').hidden=false;$('stopWait').textContent='Cancel';if(t){$('waitText').textContent=t;$('stopWait').hidden=t==='Loading…'}};
-const fail=t=>{busy(t);$('wait').querySelector('i').hidden=true;$('stopWait').textContent='Go back'};
+const fail=t=>{busy(t);$('wait').querySelector('i').hidden=true;$('stopWait').textContent='Back to menu'};
 let ringer;
 function ringOff(){clearInterval(ringer);navigator.vibrate?.(0)}
 function ringOn(){ringOff();const beep=()=>{navigator.vibrate?.([300,150,300]);try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();g.gain.value=.08;o.frequency.value=520;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.5);o.onended=()=>a.close()}catch{}};beep();ringer=setInterval(beep,2000)}
@@ -142,15 +165,27 @@ function bar(text,incoming){$('callbar').hidden=false;$('caller').textContent=te
 function hang(){
  ringOff();
  const c=call,r=ring;call=ring=null;c&&c.close();r&&r.close();clearInterval(timer);
- mic&&mic.getTracks().forEach(t=>t.stop());mic=null;$('callbar').hidden=true;$('mute').hidden=true;$('mute').textContent='Mute';
+ mic&&mic.getTracks().forEach(t=>t.stop());mic=null;$('callbar').hidden=true;$('vid').hidden=true;$('vid').classList.remove('big');$('size').textContent='Enlarge';$('rvid').srcObject=$('lvid').srcObject=null;$('mute').hidden=true;$('mute').textContent='Mute';
 }
-async function voice(incoming){
+// Cuts low rumble and turns the mic down between words
+async function quiet(raw){
+ const a=new AudioContext();await a.resume().catch(()=>{});if(a.state!=='running')return raw;
+ const src=a.createMediaStreamSource(raw),f=a.createBiquadFilter(),an=a.createAnalyser(),g=a.createGain(),out=a.createMediaStreamDestination(),d=new Float32Array(an.fftSize);
+ f.type='highpass';f.frequency.value=120;src.connect(f);f.connect(an);f.connect(g);g.connect(out);
+ const id=setInterval(()=>{an.getFloatTimeDomainData(d);const v=Math.sqrt(d.reduce((n,x)=>n+x*x,0)/d.length);g.gain.setTargetAtTime(v>.012||document.hidden?1:.12,a.currentTime,v>.012?.01:.25)},50);
+ const t=out.stream.getAudioTracks()[0],stop=t.stop.bind(t);t.stop=()=>{stop();clearInterval(id);raw.getTracks().forEach(x=>x.stop());a.close()};
+ return out.stream;
+}
+async function voice(incoming,video){
+ video=incoming?!!incoming.metadata?.video:!!video;
  ringOff();
  try{bar(incoming?'Connecting call with '+friend:'Calling '+friend+'…');
-  mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const raw=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,channelCount:1},video:video&&{facingMode:face,width:{ideal:640}}});
+  const aud=await quiet(new MediaStream(raw.getAudioTracks()));mic=new MediaStream([...aud.getAudioTracks(),...raw.getVideoTracks()]);
+  if(video){$('vid').hidden=false;$('lvid').srcObject=mic;$('cam').textContent='Camera off'}
   if($('callbar').hidden)return hang();
-  call=incoming||peer.call(conn.peer,mic);if(incoming)call.answer(mic);ring=null;$('mute').hidden=false;
-  call.on('stream',s=>{$('remote').srcObject=s;$('remote').play().catch(()=>{});clearInterval(timer);const t0=Date.now(),show=()=>bar('In call with '+friend+', '+clock((Date.now()-t0)/1000));show();timer=setInterval(show,1000)});
+  call=incoming||peer.call(conn.peer,mic,{metadata:{video}});if(incoming)call.answer(mic);ring=null;$('mute').hidden=false;
+  call.on('stream',s=>{$('remote').srcObject=s;if(video){$('rvid').srcObject=s;$('rvid').play().catch(()=>{})}$('remote').play().catch(()=>{});clearInterval(timer);const t0=Date.now(),show=()=>bar('In call with '+friend+', '+clock((Date.now()-t0)/1000));show();timer=setInterval(show,1000)});
   call.on('close',hang);
  }catch{tx({t:'hang'});hang();status('Allow the microphone to call')}
 }
@@ -158,6 +193,22 @@ $('call').onclick=()=>{if(call||ring||mic)return;if(linked)voice();else status('
 $('answer').onclick=()=>{$('answer').hidden=true;voice(ring)};
 $('end').onclick=()=>{tx({t:'hang'});hang()};
 $('mute').onclick=()=>{const t=mic.getAudioTracks()[0];t.enabled=!t.enabled;$('mute').textContent=t.enabled?'Mute':'Unmute'};
+let face='user';
+$('vcall').onclick=()=>{if(call||ring||mic)return;if(linked)voice(null,true);else status('Wait for your friend first')};
+const big=()=>{const b=$('vid').classList.toggle('big');$('size').textContent=b?'Shrink':'Enlarge'};
+$('size').onclick=big;
+$('cam').onclick=()=>{const t=mic?.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('cam').textContent=t.enabled?'Camera off':'Camera on'}};
+$('flip').onclick=async()=>{const old=mic?.getVideoTracks()[0];if(!old)return;old.stop();face=face==='user'?'environment':'user';
+ try{const t=(await navigator.mediaDevices.getUserMedia({video:{facingMode:face}})).getVideoTracks()[0];if(!mic)return t.stop();mic.removeTrack(old);mic.addTrack(t);await call?.peerConnection.getSenders().find(x=>x.track?.kind==='video'||x.track===old)?.replaceTrack(t);$('lvid').srcObject=mic}catch{status('Could not switch camera')}};
+let from,moved=false;
+$('vid').onpointerdown=e=>{moved=false;if(e.target.closest('button')||$('vid').classList.contains('big'))return;const r=$('vid').getBoundingClientRect();from=[e.clientX-r.left,e.clientY-r.top,e.clientX,e.clientY];$('vid').setPointerCapture(e.pointerId)};
+$('vid').onpointermove=e=>{if(!from||Math.hypot(e.clientX-from[2],e.clientY-from[3])<6)return;moved=true;Object.assign($('vid').style,{left:Math.max(0,Math.min(innerWidth-160,e.clientX-from[0]))+'px',top:Math.max(0,Math.min(innerHeight-160,e.clientY-from[1]))+'px',right:'auto',bottom:'auto'})};
+$('vid').onpointerup=()=>{if(from&&!moved)big();from=null};
+// Connection card, refresh and keeping the screen awake
+setInterval(()=>{const up=navigator.onLine&&peer&&!peer.disconnected&&!peer.destroyed,on=linked&&conn?.open;$('dot').className=on?'on':up?'':'off';$('netText').textContent=!navigator.onLine?'You are offline':on?'You and '+friend+' are connected':up?'You are online. Friend not connected':'You are not connected'},1000);
+$('refresh').onclick=()=>{if(!peer||peer.destroyed)return;if(peer.disconnected)peer.reconnect();if(mine==='g'&&!(linked&&conn?.open)){linked=false;declined=left=false;retry()}else status('Connection refreshed')};
+let lock;const awake=async()=>{try{if(!$('app').hidden&&!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}};
+addEventListener('visibilitychange',awake);addEventListener('click',()=>{if(!lock||lock.released)awake()});
 const hello=()=>conn.send({t:'hello',name:me,u:Y.encodeStateAsUpdate(doc)});
 function wire(c){
  if(conn&&conn.open){c.on('open',()=>c.close());return}
@@ -165,65 +216,82 @@ function wire(c){
  const ready=()=>{if(!room)hello();else busy('Waiting for your friend to let you in…')};
  room=mine==='g';if(c.open)ready();else c.on('open',ready);
  c.on('data',d=>{
+  if(conn!==c)return;
+  if(d.t==='bye'){left=true;linked=false;hang();if(room)fail('Your friend left the room.');else{left=false;friendId=null;status('Friend left. Share code '+code)}return}
   if(d.t==='declined'){declined=true;fail(String(d.name).slice(0,30)+', the room owner, declined your request.');return}
-  if(d.t==='hello'){if(room&&!linked)hello();linked=true;busy();tour();friend=String(d.name).slice(0,30);status('Writing with '+friend);apply(d.u)}
+  if(d.t==='hello'){if(room&&!linked)hello();if(!linked){ping(880);bloom(innerWidth/2,90)}linked=true;busy();tour();friend=String(d.name).slice(0,30);status('Writing with '+friend);apply(d.u)}
   if(d.t==='y')apply(d.u);
   if(d.t==='chat')say(d.kind,String(d.v),false,d.sec);
   if(d.t==='hang')hang();
   if(d.t==='typing'){$('typing').textContent=friend+' is writing…';clearTimeout(window.tt);window.tt=setTimeout(()=>$('typing').textContent='',1500)}
  });
- c.on('close',()=>{if(conn===c){status('Friend left');const was=linked;linked=false;hang();if(was||!room)busy();else if(!declined)fail('The room owner did not let you in.')}});
+ c.on('close',()=>{if(conn!==c)return;const was=linked;linked=false;hang();if(declined||left)return;if(room)retry();else{busy();status(was?'Friend disconnected. Waiting for them…':'Share code '+code)}});
 }
+function retry(){
+ if(again)return;let n=0;busy('Reconnecting…');
+ again=setInterval(()=>{if(linked||declined||left){clearInterval(again);again=0;return}if(++n>20){clearInterval(again);again=0;return fail('Could not reach the room. Check that your friend still has the app open.')}if(document.hidden)return;if(peer.disconnected)peer.reconnect();else{conn?.close();wire(peer.connect(ID+code,{reliable:true,metadata:{name:me,token}}))}},3000);
+}
+addEventListener('visibilitychange',()=>{if(document.hidden||!peer||peer.destroyed)return;if(peer.disconnected)peer.reconnect();if(mine==='g'&&!linked&&friend!=='Friend'&&!declined&&!left)retry()});
 function step(){
  const n=$('name').value.trim();$('s1').hidden=!!n;$('s2').hidden=!n;$('hi').textContent='Welcome, '+n;
 }
 $('next').onclick=()=>{const n=$('name').value.trim();if(!n)return $('name').focus();store.set('duetName',n);step()};
 $('name').onkeydown=e=>{if(e.key==='Enter')$('next').click()};
-$('rename').onclick=()=>{$('s1').hidden=false;$('s2').hidden=true;$('name').focus()};
 step();
 const digits=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');
 const ID='amorywrites-n4-';
 function start(join){
- if(!join){if(resume)Y.applyUpdate(doc,new Uint8Array(resume.u),'remote');else{meta.set('pid','p'+Date.now()+digits());meta.set('room',$('rname').value.trim()||me+'’s room')}draw();savePoem()}
+ if(!join){if(resume)Y.applyUpdate(doc,new Uint8Array(resume.u),'remote');else{meta.set('pid','p'+Date.now()+digits());void 0}draw();savePoem()}
  history.pushState({room:1},'');
  me=$('name').value.trim()||'Poet';mine=join?'g':'h';
  try{code=join||sessionStorage.getItem('aCode4')||digits()}catch{code=join||digits()}
- $('join').hidden=true;['tools','tabs','app','codeBtn'].forEach(i=>$(i).hidden=false);if(join){busy('Looking for room '+join+'…');setTimeout(()=>{if(!linked&&$('waitText').textContent.startsWith('Looking'))fail('This is taking too long. Check your internet and try again.')},20000)}else{busy();status('Setting up your room…')}
+ $('join').hidden=true;['tools','tabs','app','codeBtn','back'].forEach(i=>$(i).hidden=false);if(join){busy('Looking for room '+join+'…');setTimeout(()=>{if(!linked&&$('waitText').textContent.startsWith('Looking'))fail('This is taking too long. Check your internet and try again.')},20000)}else busy('Creating your room…');
  open(join);
- if(!join)tour();
 }
 function open(join){
  $('codeBtn').textContent=join||'····';
  peer=new Peer(join?undefined:ID+code,{config:{iceServers:ICE}});
  peer.on('open',()=>{
   $('codeBtn').textContent=code;
-  if(join)wire(peer.connect(ID+code,{reliable:true,metadata:{name:me}}));
-  else{try{sessionStorage.setItem('aCode4',code)}catch{}busy();status('Share code '+code)}
+  if(join)wire(peer.connect(ID+code,{reliable:true,metadata:{name:me,token}}));
+  else{try{sessionStorage.setItem('aCode4',code)}catch{}busy();status('Share code '+code);tour()}
  });
+ peer.on('disconnected',()=>setTimeout(()=>{if(!peer.destroyed&&peer.disconnected)peer.reconnect()},1500));
  peer.on('connection',c=>{
+  if(friendId&&c.metadata?.token===friendId){const old=conn;conn=null;linked=false;old?.close();wire(c);return}
+  if(pending&&pending.metadata?.token===c.metadata?.token){pending=null}
   if((conn&&conn.open)||pending){refuse(c);return}
-  pending=c;$('joiner').textContent=String(c.metadata?.name||'A poet').slice(0,30)+' wants to join';$('joinbar').hidden=false;
+  pending=c;$('joiner').textContent=String(c.metadata?.name||'A poet').slice(0,30)+' wants to join';$('joinbar').hidden=false;ping(600);
   c.on('close',()=>{if(pending===c){pending=null;$('joinbar').hidden=true}});
  });
- peer.on('call',c=>{if(linked&&c.peer===conn.peer&&!call&&!ring&&!mic){ring=c;bar(friend+' is calling',true);ringOn()}else c.close()});
+ peer.on('call',c=>{if(linked&&c.peer===conn.peer&&!call&&!ring&&!mic){ring=c;bar(friend+(c.metadata?.video?' is video calling':' is calling'),true);ringOn()}else c.close()});
  peer.on('error',e=>{
   if(e.type==='unavailable-id'&&!join){peer.destroy();code=digits();return open(join)}
   const msg=e.type==='peer-unavailable'?'No room found with code '+code+'.':'Connection problem. Please try again.';
-  if(join&&!linked)fail(msg);else status(msg);
+  if(again||linked)return;if(join)fail(msg);else{busy();status(msg)}
  });
 }
-$('allow').onclick=()=>{const c=pending;pending=null;$('joinbar').hidden=true;c&&wire(c)};
+$('allow').onclick=()=>{const c=pending;pending=null;$('joinbar').hidden=true;if(c){friendId=c.metadata?.token;conn=null;wire(c)}};
 const refuse=c=>{const no=()=>{c.send({t:'declined',name:me});setTimeout(()=>c.close(),800)};c.open?no():c.on('open',no)};
 $('deny').onclick=()=>{const c=pending;pending=null;$('joinbar').hidden=true;if(c)refuse(c)};
 busy();
 const askLeave=()=>$('leavebar').hidden=false;
-$('home').onclick=askLeave;
+$('back').onclick=$('quit').onclick=()=>{$('menu').hidden=true;askLeave()};
+$('dots').onclick=()=>$('menu').hidden=!$('menu').hidden;
+$('full').onclick=()=>{$('menu').hidden=true;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#dots'))$('menu').hidden=true});
+const soundLabel=()=>$('snd').textContent='Sound: '+(store.get('amorywrites:mute')?'off':'on');soundLabel();
+$('snd').onclick=()=>{store.set('amorywrites:mute',!store.get('amorywrites:mute'));soundLabel();ping(660)};
+function bloom(x,y){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<7;i++){const d=document.createElement('i'),a=i*.9;d.className='fx';d.style.cssText=`left:${x-3}px;top:${y-3}px;background:var(${i%2?'--them':'--me'})`;document.body.append(d);
+  d.animate([{opacity:1},{transform:`translate(${Math.cos(a)*30}px,${Math.sin(a)*30}px) scale(.3)`,opacity:0}],{duration:300,easing:'ease-out'}).onfinish=()=>d.remove()}
+}
+addEventListener('pointerdown',e=>{if(e.target.closest('button,.pick'))bloom(e.clientX,e.clientY)});
 $('stay').onclick=()=>$('leavebar').hidden=true;
-$('leave').onclick=()=>{linked=false;try{sessionStorage.removeItem('aCode4')}catch{}location.reload()};
+$('leave').onclick=async()=>{left=true;if(conn?.open){conn.send({t:'bye'});await new Promise(r=>setTimeout(r,400))}linked=false;try{sessionStorage.removeItem('aCode4')}catch{}location.reload()};
 addEventListener('popstate',()=>{if($('app').hidden)return;history.pushState({room:1},'');askLeave()});
-$('go').onclick=()=>{$('roomBox').hidden=false;$('joinBox').hidden=true;$('rname').focus()};
-$('make').onclick=()=>{resume=null;start('')};
-$('rname').onkeydown=e=>{if(e.key==='Enter')$('make').click()};
+$('go').onclick=()=>{resume=null;start('')};
 let resume=null,step_=0;
 const poems=()=>store.get('amorywrites:poems')||{};
 function savePoem(){
@@ -237,7 +305,8 @@ function list(){
  sheet();$('page').append(el('h2','My Poems'));
  const all=Object.entries(poems()).sort((a,b)=>b[1].at-a[1].at);
  if(!all.length)$('page').append(el('p','No poems yet. Create a room and write your first one.'));
- for(const[id,p]of all){const b=el('button',(p.title||'Untitled')+' · '+new Date(p.at).toLocaleDateString(),'card');b.style.width='100%';b.onclick=()=>read(id,p);$('page').append(b)}
+ for(const[id,p]of all){const b=el('button','','card');b.style.width='100%';b.append(el('b',p.title||'Untitled'),el('span',p.text||'Empty poem'),el('small',new Date(p.at).toLocaleString()));b.onclick=()=>read(id,p);$('page').append(b)}
+ try{localStorage.setItem('amorywrites:t','1')}catch{$('page').append(el('p','This browser is blocking storage, so poems cannot be kept. Open the site in Chrome or Safari, outside private mode.'))}
 }
 function read(id,p){
  sheet();const row=el('div','','row'),go=el('button','Continue','main'),dl=el('button','Download'),del=el('button','Delete'),all=el('button','All poems');
@@ -247,20 +316,35 @@ function read(id,p){
  all.onclick=list;row.append(go,dl,del,all);$('page').append(el('h2',p.title||'Untitled'),row,el('div',p.text,'card poem'));
 }
 $('mine').onclick=list;
-$('helpBtn').onclick=()=>{sheet();$('page').append($('helpT').content.cloneNode(true));
- $('page').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>$('page').querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==b.dataset.t))};
-$('shut').onclick=()=>$('sheet').hidden=true;
+addEventListener('pagehide',savePoem);$('info').onclick=()=>$('note').hidden=!$('note').hidden;
+let fromSet=false;
+const help=()=>{sheet();$('page').append($('helpT').content.cloneNode(true));
+ $('page').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>$('page').querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==b.dataset.t));
+ $('page').querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>$('page').querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))));
+ $('page').querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)d.parentNode.querySelectorAll('details').forEach(o=>o!==d&&(o.open=false))})};
+function settings(){
+ sheet();const card=el('div','','card'),two=el('div','','two'),on=el('button','Sound on'),off=el('button','Sound off');
+ const mark=()=>{const m=store.get('amorywrites:mute');on.className=m?'':'on';off.className=m?'on':'';soundLabel()};
+ on.onclick=()=>{store.set('amorywrites:mute',false);mark();ping(660)};off.onclick=()=>{store.set('amorywrites:mute',true);mark()};
+ two.append(on,off);card.append(el('b','Sound'),two);mark();
+ const pen=el('button','Change pen name','wide'),g=el('button','Guide / Help','wide main'),t=el('button','Show the tour again','wide');
+ pen.onclick=()=>{$('sheet').hidden=true;$('s1').hidden=false;$('s2').hidden=true;$('name').focus()};
+ g.onclick=()=>{fromSet=true;help()};t.onclick=()=>{store.set('amorywrites:tour2',0);t.textContent='It will show in your next room'};
+ $('page').append(el('h2','Settings'),card,pen,t,g);
+}
+$('settings').onclick=settings;$('helpBtn').onclick=()=>{fromSet=false;help()};
+$('shut').onclick=()=>{if(fromSet){fromSet=false;settings()}else $('sheet').hidden=true};
 addEventListener('popstate',()=>$('sheet').hidden=true);
 const TIPS=[['#codeBtn','This is your room code. Your friend types it to join. Tap to copy.'],
 ['#body','Write your poem here, both at once. It saves on your device, under My Poems.'],
 ['#tc,#chatPane','Chat with your co-poet here. A dot means a new message.'],
 ['#composer','Send messages, photos and voice notes. Chats are not saved by the app.'],
 ['#call','Call your friend while you write. Calls are not recorded or saved.'],
-['#home','Go to the main menu here. The download button beside it keeps a copy of your poem.']];
+['#dots','Fullscreen, download, sound and leave room are here. The back arrow leaves too.']];
 function place(){
  const[q,msg]=TIPS[step_];tab(step_===3);
  const t=[...document.querySelectorAll(q)].find(e=>e.offsetParent),r=t.getBoundingClientRect(),tip=$('tip');
- $('tipText').textContent=(step_+1)+' of 6. '+msg;$('nextTip').textContent=step_===5?'Got it':'Next';
+ $('tipText').textContent='●'.repeat(step_+1)+'○'.repeat(5-step_)+'  '+msg;$('prevTip').hidden=!step_;$('nextTip').textContent=step_===5?'Got it':'Next';
  ['shield','spot','tip'].forEach(i=>$(i).hidden=false);
  Object.assign($('spot').style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  const w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));
@@ -272,15 +356,15 @@ function place(){
 const endTour=()=>{['shield','spot','tip'].forEach(i=>$(i).hidden=true);store.set('amorywrites:tour2',1);tab(false)};
 function tour(){if(store.get('amorywrites:tour2')||!$('tip').hidden)return;step_=0;place()}
 $('nextTip').onclick=()=>{if(++step_>5)endTour();else place()};
-$('skip').onclick=endTour;
+$('skip').onclick=endTour;$('prevTip').onclick=()=>{step_--;place()};
 addEventListener('resize',()=>{if(!$('tip').hidden)place()});
-$('showJoin').onclick=()=>{$('roomBox').hidden=true;$('joinBox').hidden=false;$('num').focus()};
-$('num').oninput=()=>{$('num').value=$('num').value.replace(/\D/g,'');if($('num').value.length===4)$('joinBtn').click()};
+$('showJoin').onclick=()=>{$('joinBox').hidden=false;$('num').focus()};
+$('num').oninput=()=>{const v=$('num').value=$('num').value.replace(/\D/g,'');[...$('boxes').querySelectorAll('span')].forEach((x,i)=>x.textContent=v[i]||'');if(v.length===4){$('joinBox').hidden=true;start(v)}};
+$('joinX').onclick=()=>$('joinBox').hidden=true;
 $('joinBtn').onclick=()=>{const c=$('num').value;if(c.length===4)start(c);else $('num').focus()};
 $('codeBtn').onclick=()=>navigator.clipboard.writeText(code).then(()=>{$('codeBtn').textContent='Copied';setTimeout(()=>$('codeBtn').textContent=code,1200)},()=>status('Read the code to your friend'));
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(meta.get('title')||'Untitled')+'\n\n'+text.toString()],{type:'text/plain'}));a.download='poem.txt';a.click()};
 const tab=chat=>{$('app').classList.toggle('chat',chat);$('tc').classList.toggle('sel',chat);$('tp').classList.toggle('sel',!chat);if(chat)$('tc').classList.remove('dot')};
 $('tp').onclick=()=>tab(false);$('tc').onclick=()=>tab(true);tab(false);
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 addEventListener('beforeunload',e=>{if(linked)e.preventDefault()});
 </script></body></html>
